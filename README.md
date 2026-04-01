@@ -1,37 +1,58 @@
-# TaskFlow
+# TaskFlow - Modern Task Management SaaS 🚀
 
-TaskFlow est une application full-stack de gestion de projets et de taches avec authentification JWT.
+[![Frontend](https://img.shields.io/badge/Frontend-React%20%2B%20TypeScript-61DAFB?style=for-the-badge&logo=react&logoColor=white)](./frontend)
+[![Backend](https://img.shields.io/badge/Backend-Node.js%20%2B%20Express-339933?style=for-the-badge&logo=node.js&logoColor=white)](./backend)
+[![Database](https://img.shields.io/badge/Database-PostgreSQL%20%2B%20Prisma-2D3748?style=for-the-badge&logo=postgresql&logoColor=white)](./backend/prisma)
+[![UI](https://img.shields.io/badge/UI-Dark%20Premium%20SaaS-111827?style=for-the-badge)](./frontend/src)
 
-Le projet est compose de:
-- un backend `Node.js + Express + TypeScript + Prisma + PostgreSQL`
-- un frontend `React + TypeScript + Vite + Tailwind CSS`
+TaskFlow is a full-stack productivity app to manage projects and tasks with a premium dark SaaS interface.
 
-## Apercu des fonctionnalites
+---
 
-- Authentification: inscription, connexion, deconnexion
-- Gestion des projets: creer, lister, afficher, modifier, supprimer
-- Gestion des taches: creer, modifier le statut/priorite, supprimer
-- Interface dark mode premium type SaaS (dashboard, cartes, modales, badges)
+## Why TaskFlow? ✨
 
-## Stack technique
+- 🔐 Secure JWT authentication
+- 🗂️ Project workspace with clean structure
+- ✅ Task lifecycle management (`todo`, `in_progress`, `done`)
+- 🎨 Modern reusable UI system (`Button`, `Card`, `Input`, `Badge`, `Modal`)
+- 🧩 Scalable architecture (services, hooks, context, typed models)
 
-### Backend
-- Node.js
-- Express
-- TypeScript
-- Prisma ORM
-- PostgreSQL
-- JWT (`jsonwebtoken`)
+---
 
-### Frontend
-- React
-- TypeScript
-- Vite
+## Product Preview 👀
+
+### Main Features 🌟
+- 🔑 Auth: register / login / logout
+- 📁 Projects: create / list / read / update / delete
+- 📝 Tasks: create / update status and priority / delete
+- 💫 Polished UX: loading states, empty states, confirmation modals
+
+### Design Direction 🎯
+- 🌙 Dark mode by default
+- 🫧 Layered backgrounds, glass-like cards, soft shadows
+- 📐 Consistent spacing, typography, and visual hierarchy
+
+---
+
+## Tech Stack 🛠️
+
+### Frontend (`/frontend`) ⚛️
+- React + TypeScript + Vite
 - Tailwind CSS
 - React Router
 - Axios
+- Lucide icons
 
-## Structure du projet
+### Backend (`/backend`) 🧠
+- Node.js + Express + TypeScript
+- Prisma ORM
+- PostgreSQL
+- JWT (`jsonwebtoken`)
+- Password hashing (`bcrypt`)
+
+---
+
+## Project Structure 🗺️
 
 ```txt
 Gestionnaire de tâches/
@@ -43,10 +64,8 @@ Gestionnaire de tâches/
 |  |  |- repos/
 |  |  |- routes/
 |  |  |- services/
-|  |  |- utils/
-|  |  `- app.ts
-|  |- package.json
-|  `- .env
+|  |  `- utils/
+|  `- package.json
 |- frontend/
 |  |- src/
 |  |  |- components/
@@ -55,22 +74,22 @@ Gestionnaire de tâches/
 |  |  |- pages/
 |  |  |- router/
 |  |  |- services/
-|  |  |- types/
-|  |  `- main.tsx
-|  |- package.json
-|  `- .env
+|  |  `- types/
+|  `- package.json
 `- README.md
 ```
 
-## Prerequis
+---
 
-- Node.js 20+ (recommande)
-- npm 10+ (ou version compatible avec Node installe)
-- PostgreSQL (instance locale ou distante)
+## Quick Start ⚡
 
-## Installation
+### 1) Prerequisites 📋
 
-Depuis la racine du projet:
+- Node.js 20+
+- npm 10+
+- PostgreSQL
+
+### 2) Install dependencies 📦
 
 ```bash
 cd backend
@@ -80,129 +99,124 @@ cd ../frontend
 npm install
 ```
 
-## Configuration des variables d'environnement
+### 3) Environment setup 🔧
 
-### 1) Backend
-
-Creer (ou completer) le fichier `backend/.env`:
+#### Backend: `backend/.env`
 
 ```env
 DATABASE_URL="postgresql://USERNAME:PASSWORD@localhost:5432/DBNAME?schema=public"
-JWT_SECRET="REMPLACE_PAR_UN_SECRET_LONG_ET_COMPLEXE_MIN_32_CARACTERES"
+JWT_SECRET="YOUR_SUPER_SECRET_KEY_MIN_32_CHARS"
 PORT=4545
 ```
 
-Notes:
-- `PORT` est optionnel (par defaut: `4545`)
-- `JWT_SECRET` doit etre suffisamment long (min 32 caracteres recommande)
+#### Frontend: `frontend/.env`
 
-### 2) Frontend
-
-Copier `frontend/.env.example` vers `frontend/.env`, puis verifier:
+Copy from `frontend/.env.example`:
 
 ```env
 VITE_API_URL=http://localhost:4545
 ```
 
-## Base de donnees (Prisma)
-
-Depuis le dossier `backend`:
+### 4) Database setup (Prisma) 🗄️
 
 ```bash
+cd backend
 npx prisma generate
 npx prisma migrate dev
 ```
 
-Si tu as deja des migrations, `prisma migrate dev` applique le schema a ta base locale.
+### 5) Run the app ▶️
 
-## Demarrage en developpement
-
-Lancer le backend:
+Terminal 1 (backend):
 
 ```bash
 cd backend
 npm start
 ```
 
-Lancer le frontend (dans un second terminal):
+Terminal 2 (frontend):
 
 ```bash
 cd frontend
 npm run dev
 ```
 
-Acces:
+App URLs 🌐:
 - Frontend: [http://localhost:5173](http://localhost:5173)
-- Backend: [http://localhost:4545](http://localhost:4545) (ou le `PORT` defini)
+- Backend API: [http://localhost:4545](http://localhost:4545)
 
-## Scripts utiles
+---
 
-### Backend (`backend/package.json`)
-- `npm start` -> demarre l'API avec `tsx`
+## Available Scripts 📜
 
-### Frontend (`frontend/package.json`)
-- `npm run dev` -> serveur de dev Vite
-- `npm run build` -> build de production (TypeScript + Vite)
-- `npm run preview` -> preview local du build
-- `npm run lint` -> verification ESLint
+### Backend 🖥️
+- `npm start` -> run API server with `tsx`
 
-## API - routes principales
+### Frontend 💻
+- `npm run dev` -> start Vite dev server
+- `npm run build` -> production build (`tsc -b && vite build`)
+- `npm run preview` -> preview production build
+- `npm run lint` -> run ESLint
 
-### Auth
+---
+
+## API Endpoints 🔌
+
+### Auth 🔐
 - `POST /auth/register`
 - `POST /auth/login`
 
-### Projets (routes protegees)
+### Projects (protected) 📁
 - `GET /me/projects`
 - `GET /me/project/:id`
 - `POST /me/project`
 - `PUT /me/project/:id`
 - `DELETE /me/project/:id`
 
-### Taches (routes protegees)
+### Tasks (protected) ✅
 - `POST /me/project/:projectId/task`
 - `PUT /me/task/:id`
 - `DELETE /me/task/:id`
 
-## Securite (deja integree dans le projet)
+---
 
-- Hash des mots de passe avec `bcrypt`
-- JWT avec verification cote serveur
-- Headers de securite (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`)
-- Rate limiting basique sur l'API
-- Validation d'entrees sur les endpoints principaux
+## Security Highlights 🛡️
 
-## Build production
+- Password hashing with `bcrypt`
+- JWT verification middleware on protected routes
+- Basic HTTP security headers
+- Request size limit and basic rate limiting
+- Input validation in controllers/services
 
-Frontend:
+---
 
-```bash
-cd frontend
-npm run build
-```
+## Troubleshooting 🧯
 
-Le build est genere dans `frontend/dist`.
+- **Frontend cannot reach API**  
+  Check `VITE_API_URL` and make sure backend is running.
 
-Backend:
-- Le backend est execute en TypeScript via `tsx` dans l'etat actuel.
-- Pour une mise en production, tu peux ajouter un pipeline de build TypeScript (`tsc`) si besoin.
+- **JWT errors**  
+  Ensure `JWT_SECRET` is defined and long enough.
 
-## Depannage rapide
-
-- **Le frontend n'atteint pas l'API**  
-  Verifier `frontend/.env` (`VITE_API_URL`) et que le backend tourne.
-
-- **Erreur JWT secret**  
-  Verifier que `backend/.env` contient `JWT_SECRET` avec une valeur robuste.
-
-- **Erreur base de donnees / Prisma**  
-  Verifier `DATABASE_URL`, puis relancer:
+- **Prisma / DB errors**  
+  Verify `DATABASE_URL`, then run:
   - `npx prisma generate`
   - `npx prisma migrate dev`
 
-- **Port deja utilise**  
-  Changer `PORT` dans `backend/.env` puis mettre a jour `VITE_API_URL` cote frontend.
+- **Port conflict**  
+  Change `PORT` in backend `.env` and update frontend `VITE_API_URL`.
 
-## Auteur
+---
 
-Projet realise pour apprendre et deployer une architecture full-stack moderne autour d'un gestionnaire de taches type SaaS.
+## Roadmap 🛣️
+
+- [ ] Add tests (unit + integration)
+- [ ] Add CI pipeline
+- [ ] Add role-based permissions
+- [ ] Add deployment guide (Vercel + Railway/Render)
+
+---
+
+## Author 👤
+
+Built as a modern full-stack learning and portfolio project.
