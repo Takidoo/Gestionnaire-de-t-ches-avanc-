@@ -1,0 +1,2 @@
+DATABASE_URL="postgresql://USERNAME:PASSWORD@localhost:5432/DBNAME?schema=public"
+JWT_SECRET="12_CHAR_MIN"
