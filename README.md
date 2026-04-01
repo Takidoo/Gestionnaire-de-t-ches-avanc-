@@ -1,10 +1,5 @@
 # TaskFlow - Modern Task Management SaaS 🚀
 
-[![Frontend](https://img.shields.io/badge/Frontend-React%20%2B%20TypeScript-61DAFB?style=for-the-badge&logo=react&logoColor=white)](./frontend)
-[![Backend](https://img.shields.io/badge/Backend-Node.js%20%2B%20Express-339933?style=for-the-badge&logo=node.js&logoColor=white)](./backend)
-[![Database](https://img.shields.io/badge/Database-PostgreSQL%20%2B%20Prisma-2D3748?style=for-the-badge&logo=postgresql&logoColor=white)](./backend/prisma)
-[![UI](https://img.shields.io/badge/UI-Dark%20Premium%20SaaS-111827?style=for-the-badge)](./frontend/src)
-
 TaskFlow is a full-stack productivity app to manage projects and tasks with a premium dark SaaS interface.
 
 ---
